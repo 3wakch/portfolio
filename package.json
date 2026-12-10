@@ -1,0 +1,26 @@
+{
+  "name": "portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview"
+  },
+  "dependencies": {
+    "@nuxt/content": "^2.13.4",
+    "better-sqlite3": "^13.0.3",
+    "gsap": "^3.15.0",
+    "nuxt": "^4.6.1",
+    "three": "^0.187.0",
+    "vue": "^3.5.43",
+    "vue-router": "^5.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0",
+    "typescript": "^6.0.3",
+    "vue-tsc": "^3.4.1"
+  }
+}

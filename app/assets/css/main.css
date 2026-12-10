@@ -1,0 +1,932 @@
+/* =========================================================
+   PORTFOLIO DESIGN SYSTEM
+   Deep-red hero / cream editorial sections / crimson accents
+
+   Base color: #870000
+
+   Palette:
+     --primary        #870000  buttons, hovers, selection, accent on cream
+     --charcoal       #1A0808  page background (near-black, red undertone)
+     --surface        #2A0F0F  cards and panels
+     --sage           #D64545  accent on dark (about 5:1 contrast)
+     --accent-soft    #F0A3A0  small text on dark
+     --cream          #F6ECE4  paper
+     --paper-alt      #EBDACE  pills
+     --ink            #2A0F0F  text on cream
+
+   Variable names are kept from the old theme so the rest of the
+   CSS and the Vue code keep working.
+   ========================================================= */
+
+:root {
+  color-scheme: dark;
+
+  /* Core palette (from #870000) */
+  --primary: #870000;
+  --charcoal: #1a0808;
+  --sage: #d64545;
+  --cream: #f6ece4;
+
+  /* Roles */
+  --background: var(--charcoal);
+  --foreground: var(--cream);
+  --accent: var(--sage);
+  --paper: var(--cream);
+  --ink: #2a0f0f;
+
+  /* Derived shades */
+  --surface: #2a0f0f;
+  --accent-soft: #f0a3a0;
+  --accent-strong: #870000;
+  --muted: #c9b3ae;
+  --muted-dim: #a58f8b;
+  --paper-alt: #ebdace;
+  --ink-muted: #6b4f4c;
+
+  /* RGB channels for translucent colors */
+  --accent-rgb: 214, 69, 69;
+  --primary-rgb: 135, 0, 0;
+  --paper-rgb: 246, 236, 228;
+  --ink-rgb: 42, 15, 15;
+  --bg-rgb: 26, 8, 8;
+
+  --line-dark: rgba(var(--paper-rgb), 0.16);
+  --line-light: rgba(var(--ink-rgb), 0.18);
+
+  --page-gutter: clamp(22px, 6vw, 88px);
+  --content-width: 1320px;
+  --radius-small: 6px;
+  --radius-medium: 12px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Variable fonts loaded via @fontsource-variable in index.vue */
+  --font-body: "Inter Variable", "Inter", Arial, Helvetica, sans-serif;
+  --font-display: "Manrope Variable", "Manrope", "Inter Variable", "Inter", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--background);
+  scroll-behavior: auto;
+  scroll-padding-top: 24px;
+  /* Prevents a layout jump when the modal locks page scroll. */
+  scrollbar-gutter: stable;
+}
+
+body {
+  margin: 0;
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-body);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+textarea {
+  font-family: var(--font-body);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a:focus-visible,
+button:focus-visible,
+[tabindex="0"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 5px;
+}
+
+::selection {
+  color: var(--paper);
+  background: var(--primary);
+}
+
+/* Shared scene */
+
+.scene {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+  background: var(--background);
+}
+
+.hero-background {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero-background {
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(var(--primary-rgb), 0.55), transparent 46%),
+    radial-gradient(ellipse at 90% 85%, rgba(var(--paper-rgb), 0.06), transparent 34%),
+    var(--background);
+}
+
+.hero-background::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.13;
+  background-image:
+    linear-gradient(rgba(var(--paper-rgb), 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--paper-rgb), 0.12) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: linear-gradient(to bottom, black, transparent 92%);
+}
+
+/* HERO */
+
+.hero-content {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 28px var(--page-gutter) 24px;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+.nav {
+  width: 100%;
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+}
+
+.brand span {
+  color: var(--accent);
+}
+
+.nav-link {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  transition: color 220ms ease;
+}
+
+.nav-link:hover {
+  color: var(--foreground);
+}
+
+.hero-center {
+  width: min(100%, 1050px);
+  margin: 0 auto;
+  text-align: center;
+}
+
+.eyebrow {
+  color: var(--accent-soft);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  line-height: 1.8;
+  text-transform: uppercase;
+}
+
+.hero-center h1,
+.about-section h2 {
+  margin: 22px 0;
+  font-family: var(--font-display);
+  font-size: clamp(54px, 9.3vw, 124px);
+  font-weight: 650;
+  letter-spacing: -0.085em;
+  line-height: 0.92;
+}
+
+.hero-center h1 span {
+  color: var(--accent);
+}
+
+/* On the light About section the deep red is used for contrast. */
+.about-section h2 span {
+  color: var(--accent-strong);
+}
+
+.hero-description {
+  max-width: 480px;
+  margin: 28px auto;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.scroll-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+  color: var(--foreground);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.scroll-dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 14px rgba(var(--accent-rgb), 0.5);
+  animation: pulse 1.8s ease-in-out infinite;
+}
+
+.hero-footer {
+  color: var(--muted-dim);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+/* ABOUT */
+
+.about-section {
+  position: relative;
+  padding: clamp(100px, 13vw, 180px) var(--page-gutter);
+  overflow: hidden;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 90% 12%, rgba(var(--primary-rgb), 0.14), transparent 40%),
+    var(--paper);
+}
+
+.about-section > * {
+  position: relative;
+  z-index: 1;
+}
+
+.about-section .eyebrow {
+  color: var(--accent-strong);
+}
+
+.about-section h2 {
+  max-width: 900px;
+  margin: 18px 0 28px;
+  font-size: clamp(52px, 8vw, 100px);
+}
+
+.about-description {
+  max-width: 600px;
+  color: var(--ink-muted);
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 30px;
+}
+
+.skills span {
+  padding: 9px 13px;
+  border: 1px solid var(--line-light);
+  border-radius: 3px;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 500;
+  transition:
+    color 220ms ease,
+    background 220ms ease,
+    border-color 220ms ease;
+}
+
+.skills span:hover {
+  border-color: var(--primary);
+  color: var(--paper);
+  background: var(--primary);
+}
+
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 42px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--primary);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  transition: color 220ms ease, gap 220ms ease;
+}
+
+.contact-link:hover {
+  gap: 18px;
+  color: var(--primary);
+}
+
+/* FOOTER */
+
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 26px var(--page-gutter);
+  border-top: 1px solid var(--line-dark);
+  color: var(--muted);
+  background: var(--background);
+  font-size: 11px;
+  letter-spacing: 1px;
+  line-height: 1.8;
+  text-transform: uppercase;
+}
+
+/* =========================================================
+   PROJECT MODAL
+   White editorial panel: fixed info on the left, endlessly
+   scrolling website screenshots on the right, and gray
+   previous / next bars on both sides.
+   ========================================================= */
+
+.project-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(12px, 5.6vh, 52px) clamp(16px, 3.2vw, 54px);
+  isolation: isolate;
+}
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: rgba(0, 0, 0, 0.88);
+  backdrop-filter: blur(5px);
+}
+
+/* Stage: [previous bar] [panel] [next bar] */
+
+.modal-stage {
+  --bar-w: clamp(20px, 2.2vw, 40px);
+  position: relative;
+  z-index: 1; /* keeps the panel and bars above the backdrop */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 1560px;
+  /* explicit height instead of a percentage that can collapse */
+  height: min(940px, calc(100vh - 2 * clamp(12px, 5.6vh, 52px)));
+  height: min(940px, calc(100dvh - 2 * clamp(12px, 5.6vh, 52px)));
+  pointer-events: none; /* clicks in the gaps still reach the backdrop */
+}
+
+
+.modal-stage > * {
+  pointer-events: auto;
+}
+
+.modal-panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-rows: minmax(0, 1fr); /* the row always equals the panel height */
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 22px;
+  color: #000;
+  background: #fff;
+  will-change: clip-path;
+}
+/* NEXT PROJECT BAR */
+
+
+
+.modal-stage > * {
+  pointer-events: auto;
+}
+
+.modal-next {
+  flex: 0 0 var(--peek-w);
+  align-self: center;
+  height: 78%;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  justify-items: center;
+  align-items: center;
+  padding: 24px 0;
+  border: 0;
+  border-radius: 22px;
+  color: var(--ink);
+  background: var(--paper);
+  cursor: pointer;
+  transition: background 250ms ease;
+}
+
+.modal-next:hover {
+  background: var(--paper-alt);
+}
+
+.modal-next-label {
+  max-height: 100%;
+  overflow: hidden;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg); /* reads bottom to top */
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.modal-next-arrow {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--paper);
+  background: var(--primary);
+  font-size: 16px;
+  transition: transform 300ms var(--ease-out);
+}
+
+.modal-next:hover .modal-next-arrow {
+  transform: translateX(4px);
+}
+/* Gray previous / next bars (no text) */
+
+.modal-bar {
+  flex: 0 0 var(--bar-w);
+  height: 78%;
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  background: #5b5b5b;
+  cursor: pointer;
+  transition: background 250ms ease;
+}
+
+.modal-bar:hover {
+  background: #7d7d7d;
+}
+
+.modal-bar:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: 3px;
+}
+
+.modal-close {
+  position: absolute;
+  z-index: 10;
+  top: 30px;
+  right: 30px;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  background: #000;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 250ms ease, background 250ms ease;
+}
+
+.modal-close:hover {
+  background: #252525;
+  transform: rotate(90deg) scale(1.06);
+}
+
+.modal-info {
+  align-self: start;
+  min-width: 0;
+  padding: clamp(28px, 3vw, 44px);
+  color: #000;
+}
+
+.modal-info h3 {
+  margin: 8px 0 30px;
+  font-family: var(--font-display);
+  font-size: clamp(38px, 3.2vw, 52px);
+  font-weight: 550;
+  letter-spacing: -0.065em;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+.modal-description {
+  max-width: 440px;
+  margin: 0;
+  color: #111;
+  font-size: clamp(15px, 1.05vw, 17px);
+  font-weight: 450;
+  line-height: 1.55;
+}
+
+.modal-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 48px;
+}
+
+.modal-link {
+  display: grid;
+  place-items: center;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  color: #fff;
+  background: #000;
+  font-size: 17px;
+  transition: transform 250ms ease;
+}
+
+.modal-link:hover {
+  transform: scale(1.08);
+}
+
+.modal-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  color: #000;
+  background: #f0f0f0;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Right-hand vertical screenshot gallery */
+
+.modal-shots {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  margin: 0;
+  padding: 10px clamp(24px, 5.5vw, 90px) 0 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.modal-shots::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* The track holds two identical groups so the gallery can loop endlessly
+   (see useSmoothScroll). Every group ends with the same spacing as the gap
+   between shots, so the seam between the two copies is invisible. */
+.modal-shots-track {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.modal-shots-group {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  width: 100%;
+  padding-bottom: 40px;
+}
+
+.modal-shots-group .shot {
+  display: block;
+  flex: 0 0 auto;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 0;
+  background: #080808;
+}
+
+.modal-shots-group .shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: top center;
+  background: #080808;
+}
+
+.modal-shots-group .shot--placeholder {
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background:
+    radial-gradient(circle at 50% 40%, var(--tone, var(--primary)), #080808 75%);
+}
+
+.modal-shots-group .shot--placeholder span {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 64px);
+  font-weight: 650;
+  letter-spacing: -0.06em;
+}
+
+/* MOTION */
+
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+    transform: scale(0.78);
+  }
+}
+
+/* TABLET AND MOBILE */
+
+@media (max-width: 900px) {
+  .modal-stage {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.modal-panel {
+  min-height: 0;
+}
+
+.modal-next {
+  flex: 0 0 56px;
+  height: 56px;
+  grid-template-rows: none;
+  grid-template-columns: 1fr auto;
+  justify-items: start;
+  padding: 0 8px 0 22px;
+}
+
+.modal-next-label {
+  writing-mode: horizontal-tb;
+  transform: none;
+}
+
+
+
+
+  /* 3D mode positions cards absolutely, so reset the grid tweak. */
+
+
+  /* Modal: information above the screenshots, thinner bars */
+
+  .project-modal {
+    padding: 12px;
+  }
+
+.modal-stage {
+  --bar-w: 14px;
+  gap: 6px;
+  height: calc(100vh - 24px);
+  height: calc(100dvh - 24px);
+}
+  .modal-panel {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    min-height: 0;
+    height: 100%;
+    overflow-y: auto;
+    border-radius: 18px;
+  }
+
+  .modal-info {
+    padding: 28px 24px 24px;
+  }
+
+  .modal-info h3 {
+    max-width: calc(100% - 48px);
+    margin: 0 0 18px;
+    font-size: clamp(34px, 8vw, 48px);
+  }
+
+  .modal-description {
+    max-width: 600px;
+    font-size: 15px;
+  }
+
+  .modal-meta {
+    gap: 6px;
+    margin-top: 24px;
+  }
+
+  .modal-close {
+    top: 16px;
+    right: 16px;
+    width: 42px;
+    height: 42px;
+  }
+
+  .modal-shots {
+    height: auto;
+    min-height: 0;
+    padding: 0 18px 18px;
+    overflow-y: visible;
+  }
+
+  .modal-shots-group {
+    gap: 20px;
+    padding-bottom: 20px;
+  }
+
+  /* The panel scrolls as a whole here, so the loop copy is not needed. */
+  .modal-shots-group[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .scene {
+    min-height: 620px;
+  }
+
+  .scene.is-3d {
+    --card-ratio: 0.82;
+    --card-w: max(
+      220px,
+      min(76vw, calc((100svh - 310px) / var(--card-ratio)))
+    );
+  }
+
+  .hero-content {
+    padding: 22px 6vw;
+  }
+
+  .brand {
+    font-size: 22px;
+  }
+
+  .hero-center {
+    text-align: left;
+  }
+
+  .hero-center h1 {
+    font-size: clamp(48px, 13vw, 78px);
+    letter-spacing: -0.08em;
+  }
+
+  .hero-description {
+    margin: 22px 0;
+    font-size: 14px;
+  }
+
+  .scroll-hint {
+    margin-top: 20px;
+  }
+
+  .hero-footer {
+    align-items: flex-end;
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  .hero-footer span:last-child {
+    text-align: right;
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  .about-section {
+    padding: 90px 6vw 100px;
+  }
+
+  .about-section h2 {
+    font-size: clamp(48px, 12vw, 72px);
+  }
+
+  .about-description {
+    font-size: 14px;
+  }
+
+  .site-footer {
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 22px;
+    padding-bottom: 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .project-modal {
+    padding: 8px;
+  }
+
+  .modal-panel {
+    border-radius: 14px;
+  }
+
+  .modal-info {
+    padding: 24px 18px 20px;
+  }
+
+  .modal-info h3 {
+    font-size: 34px;
+  }
+
+  .modal-description {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .modal-meta {
+    margin-top: 22px;
+  }
+
+  .modal-pill {
+    min-height: 30px;
+    padding: 7px 12px;
+    font-size: 10px;
+  }
+
+  .modal-close {
+    top: 12px;
+    right: 12px;
+    width: 38px;
+    height: 38px;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero-content {
+    padding-right: 5vw;
+    padding-left: 5vw;
+  }
+
+  .hero-center h1 {
+    font-size: 44px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+
