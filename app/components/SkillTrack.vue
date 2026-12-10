@@ -285,6 +285,7 @@ onBeforeUnmount(() => {
       materials.forEach((material) => material.dispose())
     }
   })
+  helmetRenderer?.forceContextLoss()
   helmetRenderer?.dispose()
   helmetRenderer?.domElement.remove()
   helmetRenderer = undefined

@@ -374,11 +374,17 @@ onMounted(() => {
 
   camera.position.set(0, 0, isMobile ? CAMERA_Z_MOBILE : CAMERA_Z_DESKTOP)
 
-  renderer = new THREE.WebGLRenderer({
-    alpha: true,
-    antialias: true,
-    powerPreference: 'high-performance',
-  })
+  try {
+    renderer = new THREE.WebGLRenderer({
+      alpha: true,
+      antialias: true,
+      powerPreference: 'low-power',
+    })
+  } catch (error) {
+    console.warn('Project 3D scene could not acquire a WebGL context; continuing without it.', error)
+    scene = undefined
+    return
+  }
 
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75))
   renderer.outputColorSpace = THREE.SRGBColorSpace
@@ -1012,6 +1018,7 @@ onBeforeUnmount(() => {
   pmrem?.dispose()
   dracoLoader?.dispose()
 
+  renderer?.forceContextLoss()
   renderer?.dispose()
   renderer?.domElement.remove()
 
