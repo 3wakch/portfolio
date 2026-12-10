@@ -17,7 +17,7 @@ function loaderPixelColor(index: number) {
   const edge = 4 + Math.floor((Math.sin(row * 12.9898) + 1) * 3);
   const noise = (row * 17 + column * 31 + row * column * 7) % 19;
 
-  return column < edge || (column < 15 && noise < 2) ? "#111111" : "#ffdf00";
+  return column < edge || (column < 15 && noise < 2) ? "#ff1a2d" : "#050505";
 }
 
 onMounted(async () => {
@@ -119,8 +119,8 @@ onMounted(async () => {
   gap: 14px;
   width: min(290px, calc(100vw - 48px));
   padding: 20px;
-  color: #111;
-  background: #ffdf00;
+  color: #ff1a2d;
+  background: #050505;
   transform: translate(-50%, -50%);
 }
 
@@ -133,7 +133,7 @@ onMounted(async () => {
 }
 
 .loader-brand span {
-  color: #fff;
+  color: #ff1a2d;
 }
 
 .loader-label {
@@ -147,14 +147,14 @@ onMounted(async () => {
   width: 100%;
   height: 2px;
   overflow: hidden;
-  background: rgb(17 17 17 / 20%);
+  background: rgb(255 26 45 / 20%);
 }
 
 .loader-line i {
   display: block;
   width: 35%;
   height: 100%;
-  background: #111;
+  background: #ff1a2d;
   animation: loader-progress 1s ease-in-out infinite alternate;
 }
 
